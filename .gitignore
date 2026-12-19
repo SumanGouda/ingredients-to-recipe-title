@@ -1,0 +1,23 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets (keep the template, ignore the real file)
+.env
+!.env.example
+
+# Data (large, and the dataset terms say not to redistribute it)
+data/
+
+# Model files and experiment tracking
+artifacts/
+*.keras
+mlflow.db
+mlruns/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db

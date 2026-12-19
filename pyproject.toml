@@ -1,0 +1,20 @@
+
+[project]
+name = "recipe-seq2seq"
+version = "0.1.0"
+description = "Seq2seq model that generates recipe titles from ingredients"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "tensorflow>=2.16",
+    "pandas",
+    "numpy",
+    "kagglehub",
+    "matplotlib",
+    "python-dotenv>=1.0.0",
+    "mlflow>=3.18.2",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel",
+]
