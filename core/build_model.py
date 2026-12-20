@@ -18,6 +18,17 @@ from utils.tf_metrics import MaskedAccuracy
 from utils.tf_model import build_model
 
 
+class StepLogger(tf.keras.callbacks.Callback):
+    """Print progress every `every` steps, since verbose=2 only prints once per epoch."""
+    def __init__(self, every=200):
+        super().__init__()
+        self.every = every
+
+    def on_train_batch_end(self, batch, logs=None):
+        if batch % self.every == 0:
+            print(f"  step {batch}  loss={logs['loss']:.3f}  masked_acc={logs['masked_acc']:.3f}", flush=True)
+
+
 def setup_mlflow():
     """Store runs inside the project, whatever directory the script is launched from."""
     mlflow.set_tracking_uri(f"sqlite:///{MLFLOW_DB.as_posix()}")
@@ -92,6 +103,7 @@ def main():
 
         # training: early stopping keeps the best epoch's weights; every epoch goes to MLflow
         callbacks = [
+            StepLogger(),
             tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=PATIENCE, restore_best_weights=True),
             tf.keras.callbacks.LambdaCallback(
                 on_epoch_end=lambda epoch, logs: mlflow.log_metrics(

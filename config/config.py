@@ -26,7 +26,7 @@ MIN_FREQ = 3                 # a word must appear at least this many times in th
 # ----------------------------------------------------------------------------
 # Training
 # ----------------------------------------------------------------------------
-BATCH_SIZE = 128
+BATCH_SIZE = 512
 EPOCHS = 30                  # upper limit; early stopping usually ends sooner
 PATIENCE = 2                 # epochs without a better val_loss before stopping
 
