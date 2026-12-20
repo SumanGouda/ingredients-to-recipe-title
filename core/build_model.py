@@ -43,7 +43,7 @@ def main():
     file_path = PROJECT_ROOT / "data" / "process" / f"{RAW_FILE.stem}_cleaned.csv"
     df = load_data(file_path)
 
-    # split: 90% train, 5% validation, 5% test
+    # split: train, validation, test
     val_df = df.sample(frac=VAL_FRAC, random_state=SEED).copy()
     train_df = df.drop(val_df.index).copy()
     test_df = val_df.sample(frac=0.5, random_state=SEED).copy()

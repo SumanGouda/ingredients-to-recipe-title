@@ -1,11 +1,16 @@
 import pandas as pd
 from pathlib import Path
 from collections import Counter
+import ast
 
-def load_data(file_path:str) -> pd.DataFrame:
-    if Path.exists(file_path):
-        return pd.read_csv(file_path)
-    raise FileNotFoundError("File not found.")
+def load_data(file_path) -> pd.DataFrame:
+    file_path = Path(file_path)
+    if not file_path.exists():
+        raise FileNotFoundError(f"File not found: {file_path}")
+    return pd.read_csv(
+        file_path,
+        converters={"src_tokens": ast.literal_eval, "tgt_tokens": ast.literal_eval},
+    )
 
 
 def build_vocab(token_lists, specials, min_freq=3):
