@@ -7,7 +7,7 @@ from pathlib import Path
 # ----------------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-RAW_FILE = PROJECT_ROOT / "data" / "raw" / "recipes_500000.csv"
+RAW_FILE = PROJECT_ROOT / "data" / "raw" / "recipes_all.csv"
 METADATA_PATH = PROJECT_ROOT / "data" / "process" / "metadata.json"
 
 # ----------------------------------------------------------------------------
