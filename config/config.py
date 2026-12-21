@@ -9,6 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 RAW_FILE = PROJECT_ROOT / "data" / "raw" / "recipes_all.csv"
 METADATA_PATH = PROJECT_ROOT / "data" / "process" / "metadata.json"
+CLEANED_FILE = PROJECT_ROOT / "data" / "process" / f"{RAW_FILE.stem}_cleaned.csv"
 
 # ----------------------------------------------------------------------------
 # Data cleaning

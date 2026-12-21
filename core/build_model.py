@@ -7,8 +7,8 @@ import numpy as np
 import tensorflow as tf
 
 from config.config import (
-    BATCH_SIZE, EPOCHS, EVAL_MAX_ROWS, EXPERIMENT_NAME, MAX_TITLE_LEN, MIN_FREQ,
-    MLFLOW_ARTIFACTS, MLFLOW_DB, N_SAMPLES, PATIENCE, PROJECT_ROOT, RAW_FILE, SEED, VAL_FRAC,
+    BATCH_SIZE, EPOCHS, EVAL_MAX_ROWS, EXPERIMENT_NAME, MAX_TITLE_LEN, MIN_FREQ, SEED, VAL_FRAC,
+    MLFLOW_ARTIFACTS, MLFLOW_DB, N_SAMPLES, PATIENCE, RAW_FILE, CLEANED_FILE,
 )
 from config.model_config import ACTIVE, MODEL
 from utils.build_model_helpers import build_vocab, encode, load_data
@@ -40,7 +40,7 @@ def setup_mlflow():
 def main():
     tf.keras.utils.set_random_seed(SEED)
 
-    file_path = PROJECT_ROOT / "data" / "process" / f"{RAW_FILE.stem}_cleaned.csv"
+    file_path = CLEANED_FILE
     df = load_data(file_path)
 
     # split: train, validation, test

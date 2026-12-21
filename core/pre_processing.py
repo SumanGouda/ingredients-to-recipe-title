@@ -4,7 +4,7 @@ import pandas as pd
 
 from datetime import datetime, timezone
 from utils.pre_processing_helper import tokenize, join_ingredients, save_metadata
-from config.config import NER_LENGTH_RANGE, METADATA_PATH, RAW_FILE, PROJECT_ROOT
+from config.config import NER_LENGTH_RANGE, METADATA_PATH, RAW_FILE, CLEANED_FILE
 
 
 def main(df: pd.DataFrame):
@@ -49,4 +49,4 @@ def main(df: pd.DataFrame):
 if __name__ == "__main__":
     df = pd.read_csv(RAW_FILE, usecols=["title", "NER"])
     df_cleaned = main(df)
-    df_cleaned.to_csv(PROJECT_ROOT / "data" / "process" / "recipes_500000_cleaned.csv", index=False)
+    df_cleaned.to_csv(CLEANED_FILE, index=False)
