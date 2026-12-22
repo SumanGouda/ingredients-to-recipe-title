@@ -7,7 +7,7 @@ from pathlib import Path
 # ----------------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-RAW_FILE = PROJECT_ROOT / "data" / "raw" / "recipes_all.csv"
+RAW_FILE = PROJECT_ROOT / "data" / "raw" / "recipes_500000.csv"
 METADATA_PATH = PROJECT_ROOT / "data" / "process" / "metadata.json"
 CLEANED_FILE = PROJECT_ROOT / "data" / "process" / f"{RAW_FILE.stem}_cleaned.csv"
 
@@ -41,6 +41,6 @@ N_SAMPLES = 15               # example predictions saved with each run
 # ----------------------------------------------------------------------------
 # MLflow (paths are anchored to the project, so it works from any directory)
 # ----------------------------------------------------------------------------
-EXPERIMENT_NAME = "recipe-seq2seq"
+EXPERIMENT_NAME = "recipe-title-seq2seq"
 MLFLOW_DB = PROJECT_ROOT / "mlflow.db"
 MLFLOW_ARTIFACTS = PROJECT_ROOT / "mlruns"

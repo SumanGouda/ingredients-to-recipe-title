@@ -25,5 +25,5 @@ PRESETS = {
     "bigru_attention":  dict(BASE, rnn_type="gru", bidirectional=True, attention=True),
 }
 
-ACTIVE = "bilstm_attention"
+ACTIVE = "bigru_attention"
 MODEL = PRESETS[ACTIVE]
