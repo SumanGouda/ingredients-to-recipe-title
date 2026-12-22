@@ -19,6 +19,7 @@ NER_LENGTH_RANGE = (2, 15)   # min and max length of the NER (ingredients) list
 # ----------------------------------------------------------------------------
 # Data split and vocabulary
 # ----------------------------------------------------------------------------
+NROWS = 500_000              # number of rows to load from the Kaggle dataset
 SEED = 42                    # one seed for the split, shuffling and weight init
 VAL_FRAC = 0.1               # share held out from training; split in half into validation and test
 MIN_FREQ = 3                 # a word must appear at least this many times in the training data
