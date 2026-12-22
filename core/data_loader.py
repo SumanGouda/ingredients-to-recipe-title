@@ -10,7 +10,7 @@ FILENAME = "RecipeNLG_dataset.csv"
 RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
 
 
-def load_recipes(nrows=None, columns=("title", "NER")):
+def load_recipes(nrows=500000, columns=("title", "NER")):
     """Return the recipes subset, downloading from Kaggle only on the first call."""
     out_path = RAW_DIR / f"recipes_{nrows or 'all'}.csv"
     if out_path.exists():
